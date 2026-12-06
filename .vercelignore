@@ -1,0 +1,5 @@
+AADITYA-PORTFOLIO-ASSETS
+node_modules
+.next
+.git
+.env*

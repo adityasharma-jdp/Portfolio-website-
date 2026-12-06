@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Syne";
+  --font-serif: "Instrument Serif";
+  --font-sans: "Plus Jakarta Sans";
+  --font-mono: "JetBrains Mono";
+  --bg-primary: #080808;
+  --bg-secondary: #171717;
+  --bg-container: #292929;
+  --panel-light: #f1f1f1;
+  --ink-dark: #111111;
+  --ink-light: #f1f1f1;
+  --ink-secondary: #777777;
+  --border-dark: rgba(255, 255, 255, 0.11);
+  --border-light: rgba(17, 17, 17, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--ink-light);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--ink-light);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #f1f1f1;
+    color: #080808;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f1f1f1;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Hairline editorial divider */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 15%,
+    rgba(255, 255, 255, 0.16) 85%,
+    transparent 100%
+  );
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #292929;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #777777;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
