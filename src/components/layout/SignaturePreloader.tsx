@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ensureGsapRegistered, gsap, prefersReducedMotion } from "@/animations/gsapSetup";
 
 const CRITICAL_IMAGES = [
-  "/images/aaditya-signature-white.png",
+  "/images/aaditya-signature-dark.png",
   "/images/aaditya-primary.png",
 ];
 
@@ -95,61 +95,37 @@ export function SignaturePreloader() {
         },
       });
 
-      // 1. Handwriting stroke reveal from left to right along original lettering & underline
       tl.fromTo(
         maskEl,
         { clipPath: "inset(0% 100% 0% 0%)" },
         {
           clipPath: "inset(0% 0% 0% 0%)",
-          duration: 0.95,
+          duration: 0.85,
           ease: "power2.inOut",
         }
       )
-        // 2. Refined rubber-stamp impression effect: press compression + seal settle
         .to(
           stampFrame,
-          {
-            scale: 1.035,
-            duration: 0.12,
-            ease: "power2.out",
-          },
+          { scale: 1.035, duration: 0.11, ease: "power2.out" },
           "+=0.04"
         )
-        .to(stampFrame, {
-          scale: 0.975,
-          duration: 0.12,
-          ease: "power3.in",
-        })
-        .to(stampFrame, {
-          scale: 1,
-          duration: 0.22,
-          ease: "power2.out",
-        });
+        .to(stampFrame, { scale: 0.975, duration: 0.11, ease: "power3.in" })
+        .to(stampFrame, { scale: 1, duration: 0.2, ease: "power2.out" });
 
       if (impression) {
         tl.fromTo(
           impression,
           { opacity: 0, scale: 0.94 },
-          {
-            opacity: 0.6,
-            scale: 1,
-            duration: 0.2,
-            ease: "power2.out",
-          },
-          "-=0.26"
+          { opacity: 0.65, scale: 1, duration: 0.18, ease: "power2.out" },
+          "-=0.22"
         ).to(
           impression,
-          {
-            opacity: 0.24,
-            duration: 0.3,
-            ease: "power2.out",
-          },
+          { opacity: 0.25, duration: 0.25, ease: "power2.out" },
           "+=0.04"
         );
       }
 
-      // 3. Brief crisp hold before sweeping up into homepage
-      tl.to({}, { duration: 0.35 });
+      tl.to({}, { duration: 0.3 });
     };
 
     const animateProgressTo = (
@@ -167,7 +143,7 @@ export function SignaturePreloader() {
 
       gsap.to(progressState, {
         value: maxTarget,
-        duration: maxTarget === 100 ? 0.55 : 0.35,
+        duration: maxTarget === 100 ? 0.5 : 0.32,
         ease: "power2.out",
         overwrite: "auto",
         onUpdate: renderProgress,
@@ -180,7 +156,6 @@ export function SignaturePreloader() {
       });
     };
 
-    // Real readiness stages (strictly monotonic)
     if (document.readyState === "complete") {
       animateProgressTo(40, "LOADING TYPOGRAPHY");
     } else {
@@ -196,27 +171,26 @@ export function SignaturePreloader() {
       "fonts" in document
         ? Promise.race([
             document.fonts.ready.then(() => undefined),
-            new Promise<void>((res) => setTimeout(res, 1100)),
+            new Promise<void>((res) => setTimeout(res, 1000)),
           ])
         : Promise.resolve();
 
-    fontsReady.then(() => animateProgressTo(72, "LOADING PROFILE ASSETS"));
+    fontsReady.then(() => animateProgressTo(75, "LOADING PROFILE ASSETS"));
 
     const imagesReady = Promise.race([
       Promise.all(CRITICAL_IMAGES.map(preloadImage)).then(() => undefined),
-      new Promise<void>((res) => setTimeout(res, 1400)),
+      new Promise<void>((res) => setTimeout(res, 1300)),
     ]);
 
     Promise.all([fontsReady, imagesReady]).then(() => {
-      animateProgressTo(100, "IDENTITY VERIFIED", true);
+      animateProgressTo(100, "READY", true);
     });
 
-    // Hard safety guard so a slow/blocked resource can never trap the user
     const failsafe = window.setTimeout(() => {
       if (!cancelled && !signatureTriggered) {
-        animateProgressTo(100, "IDENTITY VERIFIED", true);
+        animateProgressTo(100, "READY", true);
       }
-    }, 2800);
+    }, 2500);
 
     return () => {
       cancelled = true;
@@ -234,43 +208,39 @@ export function SignaturePreloader() {
       aria-live="polite"
       aria-label="Loading Aaditya Sharma portfolio"
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      className="fixed inset-0 z-[95] flex flex-col justify-between bg-[#080808] px-6 py-8 text-[#F1F1F1] sm:px-12 sm:py-10"
+      className="fixed inset-0 z-[95] flex flex-col justify-between bg-[#FFFFFF] px-6 py-8 text-[#111111] sm:px-12 sm:py-10"
     >
-      {/* Subtle circular ambient architectural ring */}
+      {/* Subtle Pastel Yellow & Purple Organic Ring */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.06] sm:h-[460px] sm:w-[460px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFDF70]/45 sm:h-[420px] sm:w-[420px]"
       />
 
-      {/* Top Row */}
       <div className="relative z-10 flex items-center justify-between">
-        <span className="font-mono-meta text-[11px] uppercase tracking-[0.22em] text-[#777777]">
+        <span className="font-mono-meta text-[11px] font-medium uppercase tracking-[0.2em] text-[#555555]">
           Aaditya Sharma · Portfolio
         </span>
         <button
           type="button"
           onClick={dismissOverlay}
-          className="rounded-full border border-white/15 bg-[#171717] px-3.5 py-1 font-mono-meta text-[10px] uppercase tracking-[0.18em] text-[#F1F1F1]/80 transition-colors hover:border-white/35 hover:text-[#F1F1F1]"
+          className="rounded-full border border-[#111111]/20 bg-white px-4 py-1.5 font-mono-meta text-[10px] font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
         >
           Skip
         </button>
       </div>
 
-      {/* Center Handwritten Signature + Stamp Seal */}
       <div className="relative z-10 my-auto flex flex-col items-center justify-center px-2">
         <div
           ref={stampFrameRef}
-          className="relative flex w-full max-w-[300px] items-center justify-center px-4 py-6 sm:max-w-[440px] sm:px-8 sm:py-8"
+          className="relative flex w-full max-w-[300px] items-center justify-center px-5 py-6 sm:max-w-[420px] sm:px-8 sm:py-8"
         >
-          {/* Subtle Stamp Seal Frame */}
           <div
             ref={stampImpressionRef}
             style={{ opacity: 0 }}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-2xl border border-[#F1F1F1]/40 shadow-[inset_0_0_24px_rgba(241,241,241,0.08)]"
+            className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-[#9365E8]/55"
           />
 
-          {/* Exact Uploaded Handwritten Signature (pixel-preserved transparent PNG) */}
           <div
             ref={signatureMaskRef}
             style={{ clipPath: "inset(0% 100% 0% 0%)" }}
@@ -278,7 +248,7 @@ export function SignaturePreloader() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/aaditya-signature-white.png"
+              src="/images/aaditya-signature-dark.png"
               alt="Aaditya Sharma handwritten signature"
               width={1024}
               height={395}
@@ -288,28 +258,27 @@ export function SignaturePreloader() {
         </div>
       </div>
 
-      {/* Bottom 0%–100% Synchronized Progress Bar */}
       <div className="relative z-10 space-y-3">
         <div className="flex items-end justify-between gap-4">
           <span
             ref={statusLabelRef}
-            className="font-mono-meta text-[11px] uppercase tracking-[0.2em] text-[#777777]"
+            className="font-mono-meta text-[11px] font-medium uppercase tracking-[0.2em] text-[#555555]"
           >
             INITIALIZING PORTFOLIO
           </span>
           <span
             ref={percentRef}
-            className="font-mono-meta text-2xl font-medium tabular-nums text-[#F1F1F1] sm:text-3xl"
+            className="font-mono-meta text-2xl font-semibold tabular-nums text-[#111111] sm:text-3xl"
           >
             0%
           </span>
         </div>
 
-        <div className="h-[2px] w-full overflow-hidden rounded-full bg-[#292929]">
+        <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#111111]/10">
           <div
             ref={progressBarRef}
             style={{ transform: "scaleX(0)", transformOrigin: "left center" }}
-            className="h-full w-full bg-[#F1F1F1] will-change-transform"
+            className="h-full w-full bg-[#9365E8] will-change-transform"
           />
         </div>
       </div>

@@ -12,150 +12,150 @@ export function ProjectBlueprintVisual({
 }) {
   if (kind === "farmpulse-blueprint") {
     return (
-      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#171717] p-6 sm:p-8">
+      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#FFFFFF] p-5 sm:p-7">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
+          className="pointer-events-none absolute inset-0 opacity-50"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(241,241,241,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(241,241,241,0.16) 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
+              "linear-gradient(to right, rgba(147,101,232,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(147,101,232,0.12) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
           }}
         />
-        <div className="relative z-10 flex items-center justify-between border-b border-white/12 pb-3">
-          <span className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#F1F1F1]">
-            System Architecture Schematic · kisan-Setu
+        <div className="relative z-10 flex items-center justify-between border-b border-[#111111]/12 pb-3">
+          <span className="font-mono-meta text-[11px] font-medium uppercase tracking-[0.14em] text-[#111111]">
+            System Architecture · kisan-Setu
           </span>
-          <span className="rounded border border-white/20 bg-[#292929] px-2 py-0.5 font-mono-meta text-[10px] text-[#F1F1F1]">
-            NO LIVE DEPLOYMENT
+          <span className="rounded-full border border-[#9365E8]/40 bg-[#9365E8]/12 px-2.5 py-0.5 font-mono-meta text-[10px] font-medium text-[#4B239C]">
+            PROTOTYPE · NOT DEPLOYED
           </span>
         </div>
 
-        <div className="relative z-10 my-auto grid grid-cols-1 gap-4 py-6 sm:grid-cols-3">
-          <div className="rounded-xl border border-white/12 bg-[#080808]/90 p-4">
-            <div className="mb-2 flex items-center gap-2 text-[#F1F1F1]">
-              <Layers className="h-4 w-4 text-[#777777]" />
-              <span className="font-mono-meta text-[11px] uppercase tracking-wider">
+        <div className="relative z-10 my-auto grid grid-cols-1 gap-3 py-5 sm:grid-cols-3">
+          <div className="rounded-xl border border-[#111111]/12 bg-[#FAFAFA] p-3.5">
+            <div className="mb-1.5 flex items-center gap-2 text-[#9365E8]">
+              <Layers className="h-4 w-4" />
+              <span className="font-mono-meta text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
                 Frontend
               </span>
             </div>
-            <p className="text-sm font-medium text-[#F1F1F1]">
+            <p className="text-xs font-semibold text-[#111111]">
               React 18 + TypeScript
             </p>
-            <p className="mt-1 text-xs text-[#777777]">
-              15 routes · Recharts telemetry · EN / HI portal
+            <p className="mt-1 text-[11px] text-[#555555]">
+              15 routes · Recharts · EN/HI
             </p>
           </div>
 
-          <div className="rounded-xl border border-white/25 bg-[#292929]/90 p-4">
-            <div className="mb-2 flex items-center gap-2 text-[#F1F1F1]">
-              <Terminal className="h-4 w-4 text-[#F1F1F1]" />
-              <span className="font-mono-meta text-[11px] uppercase tracking-wider">
+          <div className="rounded-xl border border-[#9365E8]/35 bg-[#9365E8]/[0.07] p-3.5">
+            <div className="mb-1.5 flex items-center gap-2 text-[#9365E8]">
+              <Terminal className="h-4 w-4" />
+              <span className="font-mono-meta text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
                 FastAPI Core
               </span>
             </div>
-            <p className="text-sm font-medium text-[#F1F1F1]">
+            <p className="text-xs font-semibold text-[#111111]">
               26 REST Endpoints
             </p>
-            <p className="mt-1 text-xs text-[#F1F1F1]/75">
-              Digital twin · Work orders · Alerts · CSV export
+            <p className="mt-1 text-[11px] text-[#555555]">
+              Digital twin · Alerts · CSV
             </p>
           </div>
 
-          <div className="rounded-xl border border-white/12 bg-[#080808]/90 p-4">
-            <div className="mb-2 flex items-center gap-2 text-[#F1F1F1]">
-              <Cpu className="h-4 w-4 text-[#777777]" />
-              <span className="font-mono-meta text-[11px] uppercase tracking-wider">
+          <div className="rounded-xl border border-[#111111]/12 bg-[#FAFAFA] p-3.5">
+            <div className="mb-1.5 flex items-center gap-2 text-[#9365E8]">
+              <Cpu className="h-4 w-4" />
+              <span className="font-mono-meta text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
                 ML &amp; Schema
               </span>
             </div>
-            <p className="text-sm font-medium text-[#F1F1F1]">
+            <p className="text-xs font-semibold text-[#111111]">
               scikit-learn + 12 Tables
             </p>
-            <p className="mt-1 text-xs text-[#777777]">
-              Random Forest models · Simulated fleet telemetry
+            <p className="mt-1 text-[11px] text-[#555555]">
+              Simulated fleet telemetry
             </p>
           </div>
         </div>
 
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-3 font-mono-meta text-[10px] text-[#777777]">
-          <span>SOURCE-VERIFIED ARCHITECTURE DIAGRAM</span>
-          <span>SYNTHETIC DATASET ONLY</span>
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-[#111111]/12 pt-3 font-mono-meta text-[10px] text-[#555555]">
+          <span>SOURCE-VERIFIED ARCHITECTURE</span>
+          <span>SYNTHETIC DATA ONLY</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#171717] p-6 sm:p-8">
+    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#FFFFFF] p-5 sm:p-7">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20"
+        className="pointer-events-none absolute inset-0 opacity-50"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(241,241,241,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(241,241,241,0.16) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
+            "linear-gradient(to right, rgba(255,223,112,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,223,112,0.35) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
         }}
       />
-      <div className="relative z-10 flex items-center justify-between border-b border-white/12 pb-3">
-        <span className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#F1F1F1]">
-          Planned Mobile Architecture · Owner-Reported
+      <div className="relative z-10 flex items-center justify-between border-b border-[#111111]/12 pb-3">
+        <span className="font-mono-meta text-[11px] font-medium uppercase tracking-[0.14em] text-[#111111]">
+          Mobile Architecture · Owner-Reported
         </span>
-        <span className="rounded border border-white/20 bg-[#292929] px-2 py-0.5 font-mono-meta text-[10px] text-[#F1F1F1]">
+        <span className="rounded-full border border-[#111111]/20 bg-[#FFF7D6] px-2.5 py-0.5 font-mono-meta text-[10px] font-medium text-[#111111]">
           IN DEVELOPMENT
         </span>
       </div>
 
-      <div className="relative z-10 my-auto grid grid-cols-1 gap-4 py-6 sm:grid-cols-3">
-        <div className="rounded-xl border border-white/12 bg-[#080808]/90 p-4">
-          <div className="mb-2 flex items-center gap-2 text-[#F1F1F1]">
-            <Smartphone className="h-4 w-4 text-[#777777]" />
-            <span className="font-mono-meta text-[11px] uppercase tracking-wider">
+      <div className="relative z-10 my-auto grid grid-cols-1 gap-3 py-5 sm:grid-cols-3">
+        <div className="rounded-xl border border-[#111111]/12 bg-[#FAFAFA] p-3.5">
+          <div className="mb-1.5 flex items-center gap-2 text-[#9365E8]">
+            <Smartphone className="h-4 w-4" />
+            <span className="font-mono-meta text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
               Client
             </span>
           </div>
-          <p className="text-sm font-medium text-[#F1F1F1]">
+          <p className="text-xs font-semibold text-[#111111]">
             Flutter + Dart
           </p>
-          <p className="mt-1 text-xs text-[#777777]">
-            Collection ledger · Hindi / Devanagari support
+          <p className="mt-1 text-[11px] text-[#555555]">
+            BC ledger · Hindi font
           </p>
         </div>
 
-        <div className="rounded-xl border border-white/25 bg-[#292929]/90 p-4">
-          <div className="mb-2 flex items-center gap-2 text-[#F1F1F1]">
-            <Database className="h-4 w-4 text-[#F1F1F1]" />
-            <span className="font-mono-meta text-[11px] uppercase tracking-wider">
+        <div className="rounded-xl border border-[#9365E8]/35 bg-[#9365E8]/[0.07] p-3.5">
+          <div className="mb-1.5 flex items-center gap-2 text-[#9365E8]">
+            <Database className="h-4 w-4" />
+            <span className="font-mono-meta text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
               Backend
             </span>
           </div>
-          <p className="text-sm font-medium text-[#F1F1F1]">
+          <p className="text-xs font-semibold text-[#111111]">
             Supabase
           </p>
-          <p className="mt-1 text-xs text-[#F1F1F1]/75">
-            Member tracking · Due-date schedules
+          <p className="mt-1 text-[11px] text-[#555555]">
+            Member &amp; due-date sync
           </p>
         </div>
 
-        <div className="rounded-xl border border-white/12 bg-[#080808]/90 p-4">
-          <div className="mb-2 flex items-center gap-2 text-[#F1F1F1]">
-            <FileSpreadsheet className="h-4 w-4 text-[#777777]" />
-            <span className="font-mono-meta text-[11px] uppercase tracking-wider">
+        <div className="rounded-xl border border-[#111111]/12 bg-[#FAFAFA] p-3.5">
+          <div className="mb-1.5 flex items-center gap-2 text-[#9365E8]">
+            <FileSpreadsheet className="h-4 w-4" />
+            <span className="font-mono-meta text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
               Receipts
             </span>
           </div>
-          <p className="text-sm font-medium text-[#F1F1F1]">
-            PDF Generation Scope
+          <p className="text-xs font-semibold text-[#111111]">
+            PDF Receipt Scope
           </p>
-          <p className="mt-1 text-xs text-[#777777]">
-            White &amp; blue receipt layout · Data export
+          <p className="mt-1 text-[11px] text-[#555555]">
+            White &amp; blue layout
           </p>
         </div>
       </div>
 
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-3 font-mono-meta text-[10px] text-[#777777]">
-        <span>CONCEPTUAL SPEC · NO MEMBER DATA SHOWN</span>
-        <span>PERSONAL / FAMILY BUILD</span>
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-[#111111]/12 pt-3 font-mono-meta text-[10px] text-[#555555]">
+        <span>CONCEPTUAL SPEC · NO MEMBER DATA</span>
+        <span>FAMILY BUILD IN PROGRESS</span>
       </div>
     </div>
   );

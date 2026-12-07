@@ -1,7 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/syne/500.css";
-import "@fontsource/syne/600.css";
-import "@fontsource/syne/700.css";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource/plus-jakarta-sans/400.css";
@@ -17,7 +14,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SOCIAL_LINKS } from "@/data/social";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aaditya-sharma.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aaditya-sharma-portfolio.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -61,8 +58,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
-  colorScheme: "dark",
+  themeColor: "#FFFFFF",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -92,8 +89,8 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#080808] text-[#F1F1F1] antialiased">
+    <html lang="en">
+      <body className="min-h-screen bg-[#FFFFFF] text-[#111111] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
